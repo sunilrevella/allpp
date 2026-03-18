@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A New Biriyani Story — కొత్త బిరియాని కథ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Sans+Telugu:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #F4A236;
+      --deep-saffron: #E07B10;
+      --turmeric: #D4860A;
+      --crimson: #9B1D1D;
+      --dark-crimson: #6A0F0F;
+      --cream: #FDF6EC;
+      --warm-white: #FEF9F2;
+      --charcoal: #1C1208;
+      --smoke: #3A2810;
+      --gold: #C9960C;
+      --light-gold: #F5D78E;
+      --text-body: #3D2B0F;
+      --text-muted: #7A5C30;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--text-body);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5vw;
+      background: rgba(253, 246, 236, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(196, 150, 12, 0.18);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--dark-crimson);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span {
+      color: var(--saffron);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--smoke);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--saffron);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--deep-saffron); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+      padding-top: 70px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 8vw;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      border: 1px solid var(--light-gold);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      width: fit-content;
+      background: rgba(244, 162, 54, 0.08);
+      animation: fadeSlideUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      line-height: 1.05;
+      font-weight: 900;
+      color: var(--dark-crimson);
+      animation: fadeSlideUp 0.9s 0.1s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--saffron);
+      display: block;
+    }
+
+    .hero-telugu {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: 1.6rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-weight: 300;
+      animation: fadeSlideUp 1s 0.2s ease both;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-top: 1.8rem;
+      max-width: 480px;
+      font-weight: 300;
+      animation: fadeSlideUp 1s 0.3s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      animation: fadeSlideUp 1s 0.4s ease both;
+    }
+
+    .btn-primary {
+      background: var(--dark-crimson);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.4rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 24px rgba(106, 15, 15, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(106, 15, 15, 0.4);
+    }
+
+    .btn-ghost {
+      color: var(--dark-crimson);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.5px;
+      transition: gap 0.3s;
+    }
+
+    .btn-ghost:hover { gap: 1rem; }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: zoomIn 1.4s ease both;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--warm-white) 0%, transparent 25%),
+                  linear-gradient(to bottom, transparent 60%, rgba(253,246,236,0.4) 100%);
+    }
+
+    .hero-spice-badge {
+      position: absolute;
+      bottom: 3rem;
+      right: 3rem;
+      width: 120px;
+      height: 120px;
+      background: var(--saffron);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+      animation: spin 20s linear infinite;
+      box-shadow: 0 8px 32px rgba(244, 162, 54, 0.5);
+    }
+
+    .hero-spice-badge span {
+      font-size: 1.8rem;
+      display: block;
+    }
+
+    /* ─── DECORATIVE DIVIDER ─── */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 3.5rem 0 2.5rem;
+      color: var(--gold);
+      font-size: 1.4rem;
+    }
+
+    .divider-line {
+      flex: 1;
+      max-width: 180px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--light-gold));
+    }
+
+    .divider-line.rev {
+      background: linear-gradient(to left, transparent, var(--light-gold));
+    }
+
+    /* ─── SECTION HEADERS ─── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      color: var(--dark-crimson);
+      line-height: 1.1;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--saffron);
+    }
+
+    .section-subtitle {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* ─── STORY SECTION ─── */
+    .story-section {
+      padding: 7rem 8vw;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-section::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(244,162,54,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .story-images {
+      position: relative;
+      height: 560px;
+    }
+
+    .story-img-main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 78%;
+      height: 78%;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+    }
+
+    .story-img-accent {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 58%;
+      height: 55%;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      border: 4px solid var(--charcoal);
+    }
+
+    .story-stat {
+      position: absolute;
+      top: 50%; right: -30px;
+      transform: translateY(-50%);
+      background: var(--saffron);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 4px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(244,162,54,0.4);
+    }
+
+    .story-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .story-stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .story-content .section-eyebrow { text-align: left; }
+
+    .story-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+
+    .story-title em {
+      font-style: italic;
+      color: var(--saffron);
+    }
+
+    .story-text {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: rgba(253, 246, 236, 0.7);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .story-text strong {
+      color: var(--light-gold);
+      font-weight: 500;
+    }
+
+    .story-journey {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .journey-step {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .journey-dot {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: rgba(244, 162, 54, 0.15);
+      border: 1.5px solid var(--saffron);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--saffron);
+      margin-top: 3px;
+    }
+
+    .journey-text {
+      font-size: 0.92rem;
+      color: rgba(253, 246, 236, 0.65);
+      line-height: 1.6;
+    }
+
+    .journey-text strong {
+      color: var(--light-gold);
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ─── MENU SECTION ─── */
+    .menu-section {
+      padding: 7rem 6vw;
+      background: var(--warm-white);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2.5rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(60, 30, 10, 0.06);
+      transition: all 0.4s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(60, 30, 10, 0.15);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .menu-card:hover .card-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .card-origin-tag {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: rgba(28, 18, 8, 0.7);
+      color: var(--light-gold);
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 215, 142, 0.25);
+    }
+
+    .card-number {
+      position: absolute;
+      bottom: 1rem; right: 1rem;
+      width: 38px; height: 38px;
+      background: var(--saffron);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      color: white;
+      font-size: 0.85rem;
+    }
+
+    .card-body {
+      padding: 1.6rem 1.8rem 2rem;
+    }
+
+    .card-telugu {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: 1.1rem;
+      color: var(--saffron);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--dark-crimson);
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(212, 134, 10, 0.12);
+    }
+
+    .card-spices {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .spice-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--light-gold);
+    }
+
+    .spice-dot.active { background: var(--deep-saffron); }
+
+    .card-region {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* ─── MENU CATEGORY LABELS ─── */
+    .menu-category-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 1300px;
+      margin: 3.5rem auto 1.8rem;
+      padding: 0 1rem;
+    }
+
+    .cat-icon { font-size: 1.8rem; }
+
+    .cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark-crimson);
+    }
+
+    .cat-telugu {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-left: 0.5rem;
+    }
+
+    .menu-category-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(212,134,10,0.3), transparent);
+    }
+
+    /* ─── ADD-ONS GRID ─── */
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .addon-card {
+      background: white;
+      border-radius: 6px;
+      padding: 2rem;
+      display: flex;
+      gap: 1.4rem;
+      align-items: flex-start;
+      box-shadow: 0 4px 20px rgba(60,30,10,0.06);
+      border-left: 3px solid var(--saffron);
+      transition: all 0.3s ease;
+    }
+
+    .addon-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(60,30,10,0.12);
+    }
+
+    .addon-icon { font-size: 2.2rem; flex-shrink: 0; }
+
+    .addon-telugu {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: 0.9rem;
+      color: var(--saffron);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .addon-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dark-crimson);
+      margin-bottom: 0.6rem;
+    }
+
+    .addon-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    @media (max-width: 900px) {
+      .addons-grid { grid-template-columns: 1fr; }
+      .menu-category-label { flex-wrap: wrap; }
+    }
+
+    /* ─── PHILOSOPHY STRIP ─── */
+    .philosophy-strip {
+      background: var(--dark-crimson);
+      padding: 5rem 8vw;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+      max-width: 100%;
+    }
+
+    .philo-item {
+      text-align: center;
+      color: var(--cream);
+    }
+
+    .philo-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .philo-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: var(--light-gold);
+    }
+
+    .philo-text {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: rgba(253, 246, 236, 0.65);
+      font-weight: 300;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal);
+      padding: 4rem 8vw 2.5rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      border-top: 1px solid rgba(196, 150, 12, 0.12);
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand span { color: var(--saffron); font-style: italic; }
+
+    .footer-tagline {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: 0.95rem;
+      color: rgba(253, 246, 236, 0.45);
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: rgba(253, 246, 236, 0.45);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .footer-col-title {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .footer-links a {
+      color: rgba(253, 246, 236, 0.5);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--saffron); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(196, 150, 12, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: rgba(253, 246, 236, 0.3);
+    }
+
+    .footer-bottom strong { color: var(--saffron); }
+
+    /* ─── FLOATING SPICE DOTS ─── */
+    .spice-float {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(1.06); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    /* ─── SCROLL ANIMATION BASE ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 50vw; }
+      .hero-left { padding: 4rem 6vw 3rem; }
+      .story-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .story-images { height: 320px; }
+      .story-stat { right: 1rem; }
+      .philosophy-strip { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 8vw; }
+      footer { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav>
+    <div class="nav-logo">A <span>New Biriyani</span> Story</div>
+    <ul class="nav-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#menu">The Menu</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#contact">Visit Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="hero-badge">✦ Hyderabad's Finest Biriyani House</span>
+      <h1 class="hero-title">
+        A New<br><em>Biriyani</em><br>Story
+      </h1>
+      <p class="hero-telugu">కొత్త బిరియాని కథ — రుచి మారదు</p>
+      <p class="hero-desc">
+        Born from a traveler's promise — that the first spoonful should taste just as extraordinary as the hundredth. Every grain carries a story. Every pot is a vow.
+      </p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#story" class="btn-ghost">Our Journey →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=900&q=85&fit=crop" alt="Biryani" />
+      <div class="hero-overlay"></div>
+      <div class="hero-spice-badge">
+        <span>🌿</span>
+        100%
+        Consistent
+        Taste
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DIVIDER ─── -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    ✦
+    <div class="divider-line rev"></div>
+  </div>
+
+  <!-- ─── STORY SECTION ─── -->
+  <section class="story-section" id="story">
+    <div class="story-grid">
+      <div class="story-images reveal">
+        <img class="story-img-main" src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=85&fit=crop" alt="Cooking biryani" />
+        <img class="story-img-accent" src="https://images.unsplash.com/photo-1460306855393-a4f26db5e8b2?w=400&q=85&fit=crop" alt="Spices" />
+        <div class="story-stat">
+          <span class="story-stat-num">14</span>
+          <span class="story-stat-label">Cities<br>Explored</span>
+        </div>
+      </div>
+
+      <div class="story-content reveal">
+        <span class="section-eyebrow">✦ The Founder's Journey</span>
+        <h2 class="story-title">
+          From Code<br>to <em>Dum Pot</em>
+        </h2>
+
+        <p class="story-text">
+          I graduated as a <strong>software engineer</strong> — debugging systems, optimizing logic, chasing perfection in every line of code. But my truest obsession was never a screen. It was a plate.
+        </p>
+        <p class="story-text">
+          I traveled across India — <strong>Hyderabad, Lucknow, Kolkata, Chennai, Kozhikode, Mumbai</strong> — tasting every regional biryani I could find. The flavors were extraordinary. But back home in my city, something was always missing. The <em>taste was never consistent.</em>
+        </p>
+        <p class="story-text">
+          Day one was spectacular. Day three was forgettable. I knew this was a problem I could solve. Not with software — but with <strong>obsession, craft, and spice.</strong>
+        </p>
+
+        <div class="story-journey">
+          <div class="journey-step">
+            <div class="journey-dot">🎓</div>
+            <div class="journey-text">
+              <strong>The Engineer's Mind</strong>
+              Built systems for consistency — applied the same logic to the kitchen.
+            </div>
+          </div>
+          <div class="journey-step">
+            <div class="journey-dot">🗺️</div>
+            <div class="journey-text">
+              <strong>The Traveler's Hunger</strong>
+              Tasted 14 regional biriyani styles across India, studying every nuance.
+            </div>
+          </div>
+          <div class="journey-step">
+            <div class="journey-dot">🔥</div>
+            <div class="journey-text">
+              <strong>The Promise</strong>
+              A biriyani that tastes as brilliant on day 100 as it did on day one.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MENU SECTION ─── -->
+  <section class="menu-section" id="menu">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">✦ Our Signature Collection</span>
+      <h2 class="section-title">The <em>Biriyani</em> Menu</h2>
+      <p class="section-subtitle">మా ప్రత్యేక వంటలు — హైదరాబాద్ స్వాదు</p>
+    </div>
+
+    <!-- CHICKEN CATEGORY -->
+    <div class="menu-category-label reveal">
+      <span class="cat-icon">🍗</span>
+      <span class="cat-title">Chicken Biriyanis</span>
+      <span class="cat-telugu">చికెన్ బిరియాని వంటలు</span>
+    </div>
+    <div class="menu-grid">
+
+      <!-- Chicken Dum -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80&fit=crop" alt="Hyderabadi Chicken Dum Biryani" />
+          <span class="card-origin-tag">Signature ★</span>
+          <div class="card-number">★</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">నిజాం నవాబు నజరానా</span>
+          <h3 class="card-name">Hyderabadi Chicken Dum Biryani</h3>
+          <p class="card-desc">Our crown jewel. Marinated chicken slow-cooked under a sealed dum pot with saffron-kissed long-grain Basmati, whole spices, and caramelized onions. Every grain stands apart.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot"></div>
+            </div>
+            <span class="card-region">Hyderabad Special</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Chicken -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600&q=80&fit=crop" alt="Special Chicken Biryani" />
+          <span class="card-origin-tag">Chef's Special</span>
+          <div class="card-number">1</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">పండుగ పరిమళం</span>
+          <h3 class="card-name">Special Chicken Biryani</h3>
+          <p class="card-desc">Our elevated classic — topped with boiled eggs, extra masala, and premium hand-ground spices. Richer, bolder, and built for celebrations.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div>
+            </div>
+            <span class="card-region">Premium</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fry Piece -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80&fit=crop" alt="Chicken Fry Piece Biryani" />
+          <span class="card-origin-tag">Crowd Favourite</span>
+          <div class="card-number">2</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">కరకరల కిరీటం</span>
+          <h3 class="card-name">Chicken Fry Piece Biryani</h3>
+          <p class="card-desc">Crispy golden fried chicken chunks tossed in a fiery masala, placed gloriously atop fluffy spiced rice. The crunch is the experience.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot"></div>
+            </div>
+            <span class="card-region">Street Style</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chicken 65 -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?w=600&q=80&fit=crop" alt="Chicken 65 Biryani" />
+          <span class="card-origin-tag">Spicy Favourite</span>
+          <div class="card-number">3</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">అరవై అయిదు అగ్నిజ్వాల</span>
+          <h3 class="card-name">Chicken 65 Biryani</h3>
+          <p class="card-desc">Tangy, deeply-spiced Chicken 65 — curd-marinated and fried to perfection — folded into aromatic biryani rice. Bold, addictive, unforgettable.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div>
+            </div>
+            <span class="card-region">Fusion Classic</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boneless -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=600&q=80&fit=crop" alt="Chicken Boneless Biryani" />
+          <span class="card-origin-tag">Easy Eating</span>
+          <div class="card-number">4</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">మెత్తని మేఘం</span>
+          <h3 class="card-name">Chicken Boneless Biryani</h3>
+          <p class="card-desc">Melt-in-your-mouth boneless chicken pieces marinated overnight and slow-cooked to silky tenderness. Pure flavor, zero fuss — for those who like it clean.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot"></div><div class="spice-dot"></div>
+            </div>
+            <span class="card-region">Family Favourite</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roast Piece -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80&fit=crop" alt="Chicken Roast Piece Biryani" />
+          <span class="card-origin-tag">Slow Roasted</span>
+          <div class="card-number">5</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">సెగల సింహాసనం</span>
+          <h3 class="card-name">Chicken Roast Piece Biryani</h3>
+          <p class="card-desc">Slow-roasted chicken pieces with a deep caramelized crust, layered into fragrant biryani. The roast char adds a smoky dimension that's deeply satisfying.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot"></div>
+            </div>
+            <span class="card-region">Chef's Pride</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tikka -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80&fit=crop" alt="Chicken Tikka Biryani" />
+          <span class="card-origin-tag">Smoky & Grilled</span>
+          <div class="card-number">6</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">పొగల పరవళ్ళు</span>
+          <h3 class="card-name">Chicken Tikka Biryani</h3>
+          <p class="card-desc">Smoky tandoor-grilled chicken tikka layered with saffron rice and fresh mint. Where the barbeque meets the dum pot — a union of two legends.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot"></div>
+            </div>
+            <span class="card-region">Tandoor Fusion</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MUTTON CATEGORY -->
+    <div class="menu-category-label reveal">
+      <span class="cat-icon">🐑</span>
+      <span class="cat-title">Mutton Biriyanis</span>
+      <span class="cat-telugu">మటన్ బిరియాని వంటలు</span>
+    </div>
+    <div class="menu-grid">
+
+      <!-- Mutton Dum -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=80&fit=crop" alt="Mutton Dum Biryani" />
+          <span class="card-origin-tag">Flagship Mutton</span>
+          <div class="card-number">★</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">గొర్రె గొప్పదనం</span>
+          <h3 class="card-name">Mutton Dum Biryani</h3>
+          <p class="card-desc">Tender mutton slow-cooked under a sealed dum pot for hours. The fat from the mutton infuses every grain with a richness that is absolutely irreplaceable.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div>
+            </div>
+            <span class="card-region">Heritage Recipe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kheema -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80&fit=crop" alt="Mutton Kheema Biryani" />
+          <span class="card-origin-tag">Minced & Spiced</span>
+          <div class="card-number">8</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">నేలమీది నక్షత్రం</span>
+          <h3 class="card-name">Mutton Kheema Biryani</h3>
+          <p class="card-desc">Finely minced mutton cooked with green peas, whole spices, and fresh coriander — every spoonful packed with intense, layered flavor.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot"></div>
+            </div>
+            <span class="card-region">Rich & Bold</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VEG & SEAFOOD CATEGORY -->
+    <div class="menu-category-label reveal">
+      <span class="cat-icon">🌿</span>
+      <span class="cat-title">Veg & Seafood Biriyanis</span>
+      <span class="cat-telugu">వెజ్ & సీఫుడ్ బిరియాని వంటలు</span>
+    </div>
+    <div class="menu-grid">
+
+      <!-- Veg -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80&fit=crop" alt="Veg Hyderabadi Biryani" />
+          <span class="card-origin-tag">Pure Veg ✓</span>
+          <div class="card-number">9</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">పచ్చని పారిజాతం</span>
+          <h3 class="card-name">Veg Hyderabadi Biryani</h3>
+          <p class="card-desc">Fresh seasonal vegetables marinated in yogurt and whole spices, layered with saffron basmati rice. Proof that vegetarian can be just as indulgent.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot"></div><div class="spice-dot"></div>
+            </div>
+            <span class="card-region">Garden Fresh</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prawns/Fish -->
+      <div class="menu-card reveal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&q=80&fit=crop" alt="Prawns Fish Biryani" />
+          <span class="card-origin-tag">Coastal Special</span>
+          <div class="card-number">10</div>
+        </div>
+        <div class="card-body">
+          <span class="card-telugu">సముద్రపు సందడి</span>
+          <h3 class="card-name">Prawns / Fish Biryani</h3>
+          <p class="card-desc">Juicy prawns or fresh fish fillets marinated in coastal spices, cooked with coconut-touched rice. A seafood lover's dream in a biryani pot.</p>
+          <div class="card-footer">
+            <div class="card-spices">
+              <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot"></div>
+            </div>
+            <span class="card-region">Seafood Delight</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ADD-ONS CATEGORY -->
+    <div class="menu-category-label reveal">
+      <span class="cat-icon">🥣</span>
+      <span class="cat-title">Add-ons & Sides</span>
+      <span class="cat-telugu">పక్కన పెట్టుకోండి</span>
+    </div>
+    <div class="addons-grid">
+
+      <div class="addon-card reveal">
+        <div class="addon-icon">🥛</div>
+        <div class="addon-body">
+          <span class="addon-telugu">చల్లని చందమామ</span>
+          <h4 class="addon-name">Raita</h4>
+          <p class="addon-desc">Cool onion or cucumber yogurt mix — the perfect companion to balance the biryani's heat.</p>
+        </div>
+      </div>
+
+      <div class="addon-card reveal">
+        <div class="addon-icon">🌶️</div>
+        <div class="addon-body">
+          <span class="addon-telugu">మిర్చి మాయాజాలం</span>
+          <h4 class="addon-name">Mirchi ka Salan</h4>
+          <p class="addon-desc">A rich, nutty curry with roasted peanuts, coconut, and long green chilies. The traditional Hyderabadi biryani soulmate.</p>
+        </div>
+      </div>
+
+      <div class="addon-card reveal">
+        <div class="addon-icon">🍗</div>
+        <div class="addon-body">
+          <span class="addon-telugu">వేయించిన వేడి వేడి</span>
+          <h4 class="addon-name">Chicken 65 / Fry Piece</h4>
+          <p class="addon-desc">Add crispy Chicken 65 or a golden fry piece to any biriyani to turn it into your own "Special." Because more is more.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ─── PHILOSOPHY STRIP ─── -->
+  <section class="philosophy-strip" id="philosophy">
+    <div class="philo-item reveal">
+      <span class="philo-icon">🔥</span>
+      <h3 class="philo-title">Consistent Taste</h3>
+      <p class="philo-text">We engineered our recipes the way a software engineer designs a reliable system — precise ratios, controlled processes, and zero compromise on flavor from the first day to the hundredth.</p>
+    </div>
+    <div class="philo-item reveal">
+      <span class="philo-icon">🌿</span>
+      <h3 class="philo-title">Authentic Spices</h3>
+      <p class="philo-text">Every spice is sourced from its origin — Chettinad kalpasi, Kashmiri saffron, Kerala black pepper. We travel so our spices don't have to lose their story.</p>
+    </div>
+    <div class="philo-item reveal">
+      <span class="philo-icon">❤️</span>
+      <h3 class="philo-title">A Food Lover's Vow</h3>
+      <p class="philo-text">This isn't a restaurant. It's a promise made by a traveler who was disappointed once too often — and decided that the world deserves better biryani.</p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer id="contact">
+    <div class="footer-brand-col">
+      <div class="footer-brand">A <span>New Biriyani</span> Story</div>
+      <p class="footer-tagline">కొత్త బిరియాని కథ — రుచి మారదు</p>
+      <p class="footer-desc">
+        Born from a promise that the first bite should be just as extraordinary as every bite that follows. Hyderabad's most consistent biryani experience.
+      </p>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">The Menu</a></li>
+        <li><a href="#philosophy">Our Philosophy</a></li>
+        <li><a href="#contact">Visit Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Visit Us</div>
+      <ul class="footer-links">
+        <li><a href="#">Hyderabad, Telangana</a></li>
+        <li><a href="#">Open: 12pm – 11pm Daily</a></li>
+        <li><a href="#">+91 98765 43210</a></li>
+        <li><a href="#"><span class="__cf_email__" data-cfemail="b5ddd0d9d9daf5d4d7dcc7dcccd4dbdcc6c1dac7cc9bd6dad8">[email&#160;protected]</span></a></li>
+      </ul>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 <strong>A New Biriyani Story</strong>. All rights reserved.</span>
+      <span>Made with ❤️ in Hyderabad — బిరియాని కోసం, బిరియాని చేత</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal — handles ALL .reveal elements including menu cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger cards within the same grid
+          const parent = entry.target.parentElement;
+          const siblings = [...parent.querySelectorAll('.reveal')];
+          const idx = siblings.indexOf(entry.target);
+          const delay = parent.classList.contains('menu-grid') || parent.classList.contains('addons-grid')
+            ? (idx % 3) * 100
+            : 0;
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.style.boxShadow = window.scrollY > 50
+        ? '0 4px 30px rgba(28,18,8,0.1)'
+        : 'none';
+    });
+  </script>
+</body>
+</html>
