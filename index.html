@@ -60,16 +60,63 @@
     }
 
     .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--dark-crimson);
-      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      cursor: pointer;
     }
 
-    .nav-logo span {
-      color: var(--saffron);
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--dark-crimson);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(106,15,15,0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-top {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .brand-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--dark-crimson);
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+    }
+
+    .brand-main em {
       font-style: italic;
+      color: var(--saffron);
+    }
+
+    .brand-bottom {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 400;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 1px;
     }
 
     .nav-links {
@@ -138,11 +185,59 @@
 
     .hero-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 6vw, 6rem);
-      line-height: 1.05;
+      line-height: 1.0;
       font-weight: 900;
       color: var(--dark-crimson);
       animation: fadeSlideUp 0.9s 0.1s ease both;
+    }
+
+    .hero-title .brand-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title .brand-word-a {
+      font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .hero-title .brand-word-new {
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      font-weight: 900;
+      color: var(--dark-crimson);
+      display: block;
+      letter-spacing: -1px;
+    }
+
+    .hero-title .brand-word-biriyani {
+      font-size: clamp(3.8rem, 7vw, 7rem);
+      font-weight: 900;
+      font-style: italic;
+      color: var(--saffron);
+      display: block;
+      letter-spacing: -2px;
+      line-height: 0.95;
+    }
+
+    .hero-title .brand-word-story {
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      font-weight: 300;
+      color: var(--dark-crimson);
+      display: block;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      font-style: normal;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 0.3rem;
     }
 
     .hero-title em {
@@ -468,8 +563,12 @@
 
     /* ─── MENU SECTION ─── */
     .menu-section {
-      padding: 7rem 6vw;
+      padding: 0;
       background: var(--warm-white);
+    }
+
+    .menu-section > div:last-child {
+      padding: 4rem 6vw 7rem;
     }
 
     .menu-grid {
@@ -499,6 +598,22 @@
       position: relative;
       height: 220px;
       overflow: hidden;
+      background: linear-gradient(135deg, #6A0F0F 0%, #E07B10 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Emoji shown when image fails to load */
+    .card-img-wrap::after {
+      content: attr(data-emoji);
+      font-size: 4rem;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
     }
 
     .card-img-wrap img {
@@ -506,7 +621,11 @@
       height: 100%;
       object-fit: cover;
       transition: transform 0.6s ease;
+      background: linear-gradient(135deg, #3d1200, #c9640a);
     }
+
+    /* hide broken-image icon while loading */
+    img { color: transparent; }
 
     .menu-card:hover .card-img-wrap img {
       transform: scale(1.07);
@@ -689,6 +808,123 @@
       .menu-category-label { flex-wrap: wrap; }
     }
 
+    /* ─── ORDER COUNTER STRIP ─── */
+    .counter-strip {
+      background: var(--dark-crimson);
+      padding: 1.6rem 8vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .counter-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .counter-value {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--saffron);
+      line-height: 1;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: baseline;
+      gap: 1px;
+    }
+
+    .counter-suffix {
+      font-size: 1.5rem;
+      color: var(--light-gold);
+    }
+
+    .counter-label {
+      font-size: 0.68rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(253,246,236,0.45);
+      font-weight: 500;
+    }
+
+    .counter-sep {
+      width: 1px;
+      height: 44px;
+      background: rgba(196,150,12,0.18);
+    }
+
+    @media (max-width: 600px) {
+      .counter-strip { gap: 1.4rem; padding: 1.2rem 6vw; }
+      .counter-sep { display: none; }
+    }
+
+    /* ─── FREE SIDES STRIP ─── */
+    .sides-strip {
+      background: #10100a;
+      padding: 0.95rem 6vw;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(196,150,12,0.08);
+    }
+
+    .sides-label {
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #25D366;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sides-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(196,150,12,0.18);
+      flex-shrink: 0;
+    }
+
+    .sides-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .side-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(196,150,12,0.12);
+      border-radius: 100px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.74rem;
+      color: rgba(253,246,236,0.6);
+      white-space: nowrap;
+    }
+
+    .side-pill-icon { font-size: 0.85rem; line-height: 1; }
+
+    .side-free {
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: #25D366;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .sides-strip { gap: 0.6rem; }
+      .sides-divider { display: none; }
+    }
+
     /* ─── PHILOSOPHY STRIP ─── */
     .philosophy-strip {
       background: var(--dark-crimson);
@@ -736,11 +972,63 @@
     }
 
     .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-brand-icon {
+      width: 46px;
+      height: 46px;
+      background: rgba(244,162,54,0.12);
+      border: 1px solid rgba(244,162,54,0.25);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .footer-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .footer-brand-top {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(253,246,236,0.35);
+      margin-bottom: 2px;
+    }
+
+    .footer-brand-main {
       font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: var(--cream);
-      margin-bottom: 1rem;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+    }
+
+    .footer-brand-main em {
+      font-style: italic;
+      color: var(--saffron);
+    }
+
+    .footer-brand-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.52rem;
+      font-weight: 400;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(196,150,12,0.6);
+      margin-top: 2px;
     }
 
     .footer-brand span { color: var(--saffron); font-style: italic; }
@@ -838,6 +1126,587 @@
       transform: translateY(0);
     }
 
+    /* ─── PRICE TAG ─── */
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--dark-crimson);
+      letter-spacing: -0.5px;
+    }
+
+    .card-price-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+      margin-top: -2px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ─── WHATSAPP ORDER BUTTON ─── */
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      margin-top: 1.1rem;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-whatsapp:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.38);
+    }
+
+    .btn-whatsapp svg { flex-shrink: 0; }
+
+    /* addon WhatsApp button */
+    .btn-whatsapp-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      margin-top: 0.9rem;
+      box-shadow: 0 3px 12px rgba(37, 211, 102, 0.22);
+      white-space: nowrap;
+    }
+
+    .btn-whatsapp-sm:hover {
+      background: #1ebe5d;
+      transform: translateY(-1px);
+    }
+
+    /* hero WhatsApp button */
+    .btn-whatsapp-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.35);
+      animation: fadeSlideUp 1s 0.4s ease both;
+    }
+
+    .btn-whatsapp-hero:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(37, 211, 102, 0.45);
+    }
+
+    /* addon price */
+    .addon-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--dark-crimson);
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    /* ─── FLOATING WHATSAPP BUTTON ─── */
+    .wa-float {
+      position: fixed;
+      bottom: 1.8rem;
+      right: 1.8rem;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+    }
+
+    .wa-float-btn {
+      width: 62px;
+      height: 62px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .wa-float-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 36px rgba(37, 211, 102, 0.65);
+    }
+
+    .wa-float-label {
+      background: var(--charcoal);
+      color: var(--cream);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 100px;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      letter-spacing: 0.3px;
+    }
+
+    /* nav order button */
+    .nav-order-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.55rem 1.2rem;
+      border-radius: 100px;
+      letter-spacing: 0.3px;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 14px rgba(37,211,102,0.3);
+    }
+
+    .nav-order-btn:hover {
+      background: #1ebe5d;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+    }
+
+    /* menu section sticky order banner */
+    .order-banner {
+      background: linear-gradient(135deg, var(--dark-crimson), var(--crimson));
+      padding: 1.4rem 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .order-banner-text {
+      color: var(--cream);
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+
+    .order-banner-text strong {
+      color: var(--light-gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+    }
+
+    .order-banner-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.75rem 1.8rem;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+      letter-spacing: 0.3px;
+    }
+
+    .order-banner-cta:hover {
+      background: #1ebe5d;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      .order-banner { flex-direction: column; text-align: center; }
+      .order-banner-cta { width: 100%; justify-content: center; }
+    }
+
+    /* ─── HOW TO ORDER SECTION ─── */
+    .how-to-order {
+      background: var(--charcoal);
+      padding: 6rem 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .how-to-order::before {
+      content: '';
+      position: absolute;
+      bottom: -120px; left: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,211,102,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .how-to-order::after {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(244,162,54,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hto-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hto-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .hto-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #25D366;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .hto-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    .hto-title em {
+      font-style: italic;
+      color: #25D366;
+    }
+
+    .hto-subtitle {
+      font-size: 1rem;
+      color: rgba(253, 246, 236, 0.5);
+      margin-top: 0.7rem;
+      font-weight: 300;
+    }
+
+    /* Steps row */
+    .hto-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+      margin-bottom: 4rem;
+    }
+
+    /* Connecting line between steps */
+    .hto-steps::before {
+      content: '';
+      position: absolute;
+      top: 38px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: linear-gradient(to right, rgba(37,211,102,0.15), rgba(37,211,102,0.5), rgba(37,211,102,0.5), rgba(37,211,102,0.15));
+      z-index: 0;
+    }
+
+    .hto-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hto-step-num {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.4rem;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .hto-step:nth-child(1) .hto-step-num {
+      background: rgba(37,211,102,0.12);
+      border: 2px solid rgba(37,211,102,0.4);
+    }
+    .hto-step:nth-child(2) .hto-step-num {
+      background: rgba(244,162,54,0.12);
+      border: 2px solid rgba(244,162,54,0.4);
+    }
+    .hto-step:nth-child(3) .hto-step-num {
+      background: rgba(196,150,12,0.12);
+      border: 2px solid rgba(196,150,12,0.4);
+    }
+    .hto-step:nth-child(4) .hto-step-num {
+      background: rgba(37,211,102,0.18);
+      border: 2px solid rgba(37,211,102,0.6);
+      box-shadow: 0 0 24px rgba(37,211,102,0.2);
+    }
+
+    .hto-step-badge {
+      position: absolute;
+      top: -6px; right: -6px;
+      width: 22px; height: 22px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 900;
+      color: white;
+    }
+
+    .hto-step-label {
+      font-size: 0.62rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #25D366;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hto-step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+
+    .hto-step-desc {
+      font-size: 0.82rem;
+      color: rgba(253,246,236,0.5);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Sample order message box */
+    .hto-sample {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(37,211,102,0.2);
+      border-radius: 8px;
+      padding: 2rem 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .hto-sample-left {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .hto-sample-tag {
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #25D366;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .hto-sample-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .hto-sample-desc {
+      font-size: 0.84rem;
+      color: rgba(253,246,236,0.5);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* WhatsApp chat bubble mockup */
+    .hto-chat {
+      background: #0d1117;
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      min-width: 260px;
+      max-width: 320px;
+      flex-shrink: 0;
+      border: 1px solid rgba(37,211,102,0.15);
+    }
+
+    .hto-chat-topbar {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 1rem;
+    }
+
+    .hto-chat-avatar {
+      width: 34px; height: 34px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .hto-chat-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .hto-chat-status {
+      font-size: 0.7rem;
+      color: #25D366;
+    }
+
+    .hto-chat-bubble {
+      background: #1f2c34;
+      border-radius: 0 10px 10px 10px;
+      padding: 0.8rem 1rem;
+      font-size: 0.82rem;
+      color: rgba(253,246,236,0.85);
+      line-height: 1.6;
+      position: relative;
+      margin-bottom: 0.7rem;
+    }
+
+    .hto-chat-bubble strong {
+      color: #25D366;
+    }
+
+    .hto-chat-time {
+      font-size: 0.62rem;
+      color: rgba(255,255,255,0.3);
+      text-align: right;
+      margin-top: 0.3rem;
+    }
+
+    .hto-chat-reply {
+      background: #005c4b;
+      border-radius: 10px 10px 0 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      color: rgba(253,246,236,0.85);
+      line-height: 1.6;
+      margin-top: 0.5rem;
+    }
+
+    /* Info pills row */
+    .hto-info-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      justify-content: center;
+    }
+
+    .hto-info-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 100px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.8rem;
+      color: rgba(253,246,236,0.6);
+      font-weight: 400;
+    }
+
+    .hto-info-pill span { font-size: 1rem; }
+
+    /* Big CTA at bottom */
+    .hto-cta-block {
+      text-align: center;
+      margin-top: 3.5rem;
+    }
+
+    .hto-cta-block p {
+      color: rgba(253,246,236,0.45);
+      font-size: 0.88rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-wa-large {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 1.1rem 2.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+    }
+
+    .btn-wa-large:hover {
+      background: #1ebe5d;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(37,211,102,0.5);
+    }
+
+    @media (max-width: 900px) {
+      .hto-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem 1rem;
+      }
+      .hto-steps::before { display: none; }
+      .hto-sample { flex-direction: column; }
+      .hto-chat { max-width: 100%; width: 100%; }
+    }
+
+    @media (max-width: 560px) {
+      .hto-steps { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
     /* ─── RESPONSIVE ─── */
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
@@ -857,10 +1726,18 @@
 
   <!-- ─── NAVBAR ─── -->
   <nav>
-    <div class="nav-logo">A <span>New Biriyani</span> Story</div>
+    <div class="nav-logo">
+      <div class="brand-icon">🍛</div>
+      <div class="brand-text">
+        <span class="brand-top">A New</span>
+        <span class="brand-main"><em>Biriyani</em></span>
+        <span class="brand-bottom">Story · Tirupati</span>
+      </div>
+    </div>
     <ul class="nav-links">
       <li><a href="#story">Our Story</a></li>
       <li><a href="#menu">The Menu</a></li>
+      <li><a href="#how-to-order">How to Order</a></li>
       <li><a href="#philosophy">Philosophy</a></li>
       <li><a href="#contact">Visit Us</a></li>
     </ul>
@@ -869,9 +1746,13 @@
   <!-- ─── HERO ─── -->
   <section class="hero">
     <div class="hero-left">
-      <span class="hero-badge">✦ Hyderabad's Finest Biriyani House</span>
+      <span class="hero-badge">✦ Tirupati's Finest Biriyani House</span>
       <h1 class="hero-title">
-        A New<br><em>Biriyani</em><br>Story
+        <span class="brand-eyebrow">✦ Est. Tirupati, Andhra Pradesh</span>
+        <span class="brand-word-a">A</span>
+        <span class="brand-word-new">New</span>
+        <span class="brand-word-biriyani">Biriyani</span>
+        <span class="brand-word-story">Story</span>
       </h1>
       <p class="hero-telugu">కొత్త బిరియాని కథ — రుచి మారదు</p>
       <p class="hero-desc">
@@ -894,11 +1775,35 @@
     </div>
   </section>
 
-  <!-- ─── DIVIDER ─── -->
-  <div class="divider">
-    <div class="divider-line"></div>
-    ✦
-    <div class="divider-line rev"></div>
+  <!-- ─── ORDER COUNTER STRIP ─── -->
+  <div class="counter-strip">
+    <div class="counter-item">
+      <div class="counter-value">
+        <span class="counter-num" data-target="2847">0</span><span class="counter-suffix">+</span>
+      </div>
+      <span class="counter-label">Orders Served</span>
+    </div>
+    <div class="counter-sep"></div>
+    <div class="counter-item">
+      <div class="counter-value">
+        <span class="counter-num" data-target="14">0</span>
+      </div>
+      <span class="counter-label">Cities Explored</span>
+    </div>
+    <div class="counter-sep"></div>
+    <div class="counter-item">
+      <div class="counter-value">
+        <span class="counter-num" data-target="100">0</span><span class="counter-suffix">%</span>
+      </div>
+      <span class="counter-label">Consistent Taste</span>
+    </div>
+    <div class="counter-sep"></div>
+    <div class="counter-item">
+      <div class="counter-value">
+        <span class="counter-num" data-target="5">0</span><span class="counter-suffix">★</span>
+      </div>
+      <span class="counter-label">Avg. Rating</span>
+    </div>
   </div>
 
   <!-- ─── STORY SECTION ─── -->
@@ -923,7 +1828,7 @@
           I graduated as a <strong>software engineer</strong> — debugging systems, optimizing logic, chasing perfection in every line of code. But my truest obsession was never a screen. It was a plate.
         </p>
         <p class="story-text">
-          I traveled across India — <strong>Hyderabad, Lucknow, Kolkata, Chennai, Kozhikode, Mumbai</strong> — tasting every regional biryani I could find. The flavors were extraordinary. But back home in my city, something was always missing. The <em>taste was never consistent.</em>
+          I traveled across India — <strong>Tirupati, Lucknow, Kolkata, Chennai, Kozhikode, Mumbai</strong> — tasting every regional biryani I could find. The flavors were extraordinary. But back home in Tirupati, something was always missing. The <em>taste was never consistent.</em>
         </p>
         <p class="story-text">
           Day one was spectacular. Day three was forgettable. I knew this was a problem I could solve. Not with software — but with <strong>obsession, craft, and spice.</strong>
@@ -958,10 +1863,11 @@
 
   <!-- ─── MENU SECTION ─── -->
   <section class="menu-section" id="menu">
+    <div style="padding: 4rem 6vw 7rem;">
     <div class="section-header reveal">
       <span class="section-eyebrow">✦ Our Signature Collection</span>
       <h2 class="section-title">The <em>Biriyani</em> Menu</h2>
-      <p class="section-subtitle">మా ప్రత్యేక వంటలు — హైదరాబాద్ స్వాదు</p>
+      <p class="section-subtitle">మా ప్రత్యేక వంటలు — తిరుపతి స్వాదు</p>
     </div>
 
     <!-- CHICKEN CATEGORY -->
@@ -975,7 +1881,7 @@
       <!-- Chicken Dum -->
       <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80&fit=crop" alt="Hyderabadi Chicken Dum Biryani" />
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80&fit=crop" alt="Hyderabadi Chicken Dum" />
           <span class="card-origin-tag">Signature ★</span>
           <div class="card-number">★</div>
         </div>
@@ -987,8 +1893,15 @@
             <div class="card-spices">
               <div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot active"></div><div class="spice-dot"></div>
             </div>
-            <span class="card-region">Hyderabad Special</span>
+            <span class="card-region">Tirupati Special</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹199</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Hyderabadi%20Chicken%20Dum%20Biryani*%20%E2%82%B9199%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
@@ -1009,13 +1922,20 @@
             </div>
             <span class="card-region">Premium</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹249</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Special%20Chicken%20Biryani*%20%E2%82%B9249%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
       <!-- Fry Piece -->
       <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80&fit=crop" alt="Chicken Fry Piece Biryani" />
+          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80&fit=crop" alt="Chicken Fry Piece" />
           <span class="card-origin-tag">Crowd Favourite</span>
           <div class="card-number">2</div>
         </div>
@@ -1029,6 +1949,13 @@
             </div>
             <span class="card-region">Street Style</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹219</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Chicken%20Fry%20Piece%20Biryani*%20%E2%82%B9219%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
@@ -1049,13 +1976,20 @@
             </div>
             <span class="card-region">Fusion Classic</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹229</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Chicken%2065%20Biryani*%20%E2%82%B9229%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
       <!-- Boneless -->
       <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=600&q=80&fit=crop" alt="Chicken Boneless Biryani" />
+          <img src="https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=600&q=80&fit=crop" alt="Chicken Boneless" />
           <span class="card-origin-tag">Easy Eating</span>
           <div class="card-number">4</div>
         </div>
@@ -1069,13 +2003,20 @@
             </div>
             <span class="card-region">Family Favourite</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹209</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Chicken%20Boneless%20Biryani*%20%E2%82%B9209%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
       <!-- Roast Piece -->
       <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80&fit=crop" alt="Chicken Roast Piece Biryani" />
+          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80&fit=crop" alt="Chicken Roast Piece" />
           <span class="card-origin-tag">Slow Roasted</span>
           <div class="card-number">5</div>
         </div>
@@ -1089,6 +2030,13 @@
             </div>
             <span class="card-region">Chef's Pride</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹229</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Chicken%20Roast%20Piece%20Biryani*%20%E2%82%B9229%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
@@ -1109,6 +2057,13 @@
             </div>
             <span class="card-region">Tandoor Fusion</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹249</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Chicken%20Tikka%20Biryani*%20%E2%82%B9249%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
@@ -1139,13 +2094,20 @@
             </div>
             <span class="card-region">Heritage Recipe</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹299</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Mutton%20Dum%20Biryani*%20%E2%82%B9299%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
       <!-- Kheema -->
       <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80&fit=crop" alt="Mutton Kheema Biryani" />
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80&fit=crop" alt="Mutton Kheema" />
           <span class="card-origin-tag">Minced & Spiced</span>
           <div class="card-number">8</div>
         </div>
@@ -1159,6 +2121,13 @@
             </div>
             <span class="card-region">Rich & Bold</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹279</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Mutton%20Kheema%20Biryani*%20%E2%82%B9279%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
@@ -1175,7 +2144,7 @@
       <!-- Veg -->
       <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80&fit=crop" alt="Veg Hyderabadi Biryani" />
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80&fit=crop" alt="Veg Hyderabadi" />
           <span class="card-origin-tag">Pure Veg ✓</span>
           <div class="card-number">9</div>
         </div>
@@ -1189,13 +2158,20 @@
             </div>
             <span class="card-region">Garden Fresh</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹149</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Veg%20Hyderabadi%20Biryani*%20%E2%82%B9149%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
       <!-- Prawns/Fish -->
       <div class="menu-card reveal">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&q=80&fit=crop" alt="Prawns Fish Biryani" />
+          <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&q=80&fit=crop" alt="Prawns" />
           <span class="card-origin-tag">Coastal Special</span>
           <div class="card-number">10</div>
         </div>
@@ -1209,48 +2185,143 @@
             </div>
             <span class="card-region">Seafood Delight</span>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;">
+            <div><span class="card-price">₹269</span><span class="card-price-note">per plate</span></div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20order%20*Prawns%20%2F%20Fish%20Biryani*%20%E2%82%B9269%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Order on WhatsApp
+          </a>
         </div>
       </div>
 
     </div>
 
-    <!-- ADD-ONS CATEGORY -->
-    <div class="menu-category-label reveal">
-      <span class="cat-icon">🥣</span>
-      <span class="cat-title">Add-ons & Sides</span>
-      <span class="cat-telugu">పక్కన పెట్టుకోండి</span>
-    </div>
-    <div class="addons-grid">
-
-      <div class="addon-card reveal">
-        <div class="addon-icon">🥛</div>
-        <div class="addon-body">
-          <span class="addon-telugu">చల్లని చందమామ</span>
-          <h4 class="addon-name">Raita</h4>
-          <p class="addon-desc">Cool onion or cucumber yogurt mix — the perfect companion to balance the biryani's heat.</p>
-        </div>
-      </div>
-
-      <div class="addon-card reveal">
-        <div class="addon-icon">🌶️</div>
-        <div class="addon-body">
-          <span class="addon-telugu">మిర్చి మాయాజాలం</span>
-          <h4 class="addon-name">Mirchi ka Salan</h4>
-          <p class="addon-desc">A rich, nutty curry with roasted peanuts, coconut, and long green chilies. The traditional Hyderabadi biryani soulmate.</p>
-        </div>
-      </div>
-
-      <div class="addon-card reveal">
-        <div class="addon-icon">🍗</div>
-        <div class="addon-body">
-          <span class="addon-telugu">వేయించిన వేడి వేడి</span>
-          <h4 class="addon-name">Chicken 65 / Fry Piece</h4>
-          <p class="addon-desc">Add crispy Chicken 65 or a golden fry piece to any biriyani to turn it into your own "Special." Because more is more.</p>
-        </div>
-      </div>
-
     </div>
 
+    <!-- FREE SIDES STRIP -->
+    <div class="sides-strip reveal">
+      <span class="sides-label">🎁 Free with every biryani</span>
+      <div class="sides-divider"></div>
+      <div class="sides-pills">
+        <div class="side-pill"><span class="side-pill-icon">🥛</span> Raita <span class="side-free">free</span></div>
+        <div class="side-pill"><span class="side-pill-icon">🌶️</span> Mirchi ka Salan <span class="side-free">free</span></div>
+        <div class="side-pill"><span class="side-pill-icon">🧅</span> Onion Salad <span class="side-free">free</span></div>
+        <div class="side-pill"><span class="side-pill-icon">🍋</span> Lemon Wedge <span class="side-free">free</span></div>
+        <div class="side-pill"><span class="side-pill-icon">🫙</span> Pickle <span class="side-free">free</span></div>
+      </div>
+    </div>
+
+    </div><!-- /inner padding -->
+
+  </section>
+
+  <!-- ─── HOW TO ORDER ─── -->
+  <section class="how-to-order" id="how-to-order">
+    <div class="hto-inner">
+
+      <div class="hto-header reveal">
+        <span class="hto-eyebrow">✦ Simple &amp; Fast</span>
+        <h2 class="hto-title">How to <em>Order</em></h2>
+        <p class="hto-subtitle">నాలుగు అడుగులు — బిరియాని మీ ముందు</p>
+      </div>
+
+      <!-- 4 Steps -->
+      <div class="hto-steps">
+
+        <div class="hto-step reveal">
+          <div class="hto-step-num">
+            🍽️
+            <span class="hto-step-badge">1</span>
+          </div>
+          <span class="hto-step-label">Step 01</span>
+          <h4 class="hto-step-title">Browse the Menu</h4>
+          <p class="hto-step-desc">Scroll through our menu above. Check the prices and pick your favourite biryani &amp; add-ons.</p>
+        </div>
+
+        <div class="hto-step reveal">
+          <div class="hto-step-num">
+            📱
+            <span class="hto-step-badge">2</span>
+          </div>
+          <span class="hto-step-label">Step 02</span>
+          <h4 class="hto-step-title">Tap "Order on WhatsApp"</h4>
+          <p class="hto-step-desc">Click the green button on any item. It opens WhatsApp with your order already typed — just hit Send!</p>
+        </div>
+
+        <div class="hto-step reveal">
+          <div class="hto-step-num">
+            ✅
+            <span class="hto-step-badge">3</span>
+          </div>
+          <span class="hto-step-label">Step 03</span>
+          <h4 class="hto-step-title">We Confirm Your Order</h4>
+          <p class="hto-step-desc">We'll reply on WhatsApp within minutes to confirm your order, total price, and estimated delivery time.</p>
+        </div>
+
+        <div class="hto-step reveal">
+          <div class="hto-step-num">
+            🚀
+            <span class="hto-step-badge">4</span>
+          </div>
+          <span class="hto-step-label">Step 04</span>
+          <h4 class="hto-step-title">Enjoy Your Biryani!</h4>
+          <p class="hto-step-desc">Fresh, hot biryani delivered to you. Pay on delivery — no advance payment, no hassle.</p>
+        </div>
+
+      </div>
+
+      <!-- Sample order message box -->
+      <div class="hto-sample reveal">
+        <div class="hto-sample-left">
+          <span class="hto-sample-tag">📋 Sample WhatsApp Message</span>
+          <h3 class="hto-sample-title">This is how easy it is</h3>
+          <p class="hto-sample-desc">
+            When you tap any "Order on WhatsApp" button, a message is <strong style="color:var(--light-gold)">automatically pre-filled</strong> with the item name and price. All you do is press <strong style="color:var(--light-gold)">Send</strong>. Want multiple items? Just type them in the same chat — we're always happy to help build your order.
+          </p>
+          <div class="hto-info-row">
+            <div class="hto-info-pill"><span>⏱️</span> Ready in 30–45 min</div>
+            <div class="hto-info-pill"><span>💵</span> Pay on Delivery</div>
+            <div class="hto-info-pill"><span>📍</span> Tirupati Only</div>
+            <div class="hto-info-pill"><span>🕛</span> 12 pm – 11 pm Daily</div>
+          </div>
+        </div>
+
+        <!-- WhatsApp chat mockup -->
+        <div class="hto-chat">
+          <div class="hto-chat-topbar">
+            <div class="hto-chat-avatar">🍛</div>
+            <div>
+              <div class="hto-chat-name">A New Biriyani Story</div>
+              <div class="hto-chat-status">● Online</div>
+            </div>
+          </div>
+          <div class="hto-chat-bubble">
+            Hi! I'd like to order<br>
+            <strong>Hyderabadi Chicken Dum Biryani</strong> ₹199<br>
+            + <strong>Mirchi ka Salan</strong> ₹59<br>
+            from A New Biriyani Story 🍚<br><br>
+            Delivery to: Tirupati, AP
+            <div class="hto-chat-time">Just now · You</div>
+          </div>
+          <div class="hto-chat-reply">
+            ✅ Order confirmed! Total ₹258.<br>
+            Ready in ~35 mins. We'll call before delivery 🛵
+            <div class="hto-chat-time" style="color:rgba(255,255,255,0.4);">Just now · Us</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="hto-cta-block reveal">
+        <p>Ready to order? It takes less than 30 seconds 👇</p>
+        <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20place%20an%20order%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A%0APlease%20confirm%20today%27s%20availability." target="_blank" class="btn-wa-large">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Start Your Order on WhatsApp
+        </a>
+      </div>
+
+    </div>
   </section>
 
   <!-- ─── PHILOSOPHY STRIP ─── -->
@@ -1275,10 +2346,17 @@
   <!-- ─── FOOTER ─── -->
   <footer id="contact">
     <div class="footer-brand-col">
-      <div class="footer-brand">A <span>New Biriyani</span> Story</div>
+      <div class="footer-brand">
+        <div class="footer-brand-icon">🍛</div>
+        <div class="footer-brand-text">
+          <span class="footer-brand-top">A New</span>
+          <span class="footer-brand-main"><em>Biriyani</em></span>
+          <span class="footer-brand-sub">Story · Tirupati</span>
+        </div>
+      </div>
       <p class="footer-tagline">కొత్త బిరియాని కథ — రుచి మారదు</p>
       <p class="footer-desc">
-        Born from a promise that the first bite should be just as extraordinary as every bite that follows. Hyderabad's most consistent biryani experience.
+        Born from a promise that the first bite should be just as extraordinary as every bite that follows. Tirupati's most consistent biryani experience.
       </p>
     </div>
 
@@ -1287,6 +2365,7 @@
       <ul class="footer-links">
         <li><a href="#story">Our Story</a></li>
         <li><a href="#menu">The Menu</a></li>
+        <li><a href="#how-to-order">How to Order</a></li>
         <li><a href="#philosophy">Our Philosophy</a></li>
         <li><a href="#contact">Visit Us</a></li>
       </ul>
@@ -1295,25 +2374,32 @@
     <div>
       <div class="footer-col-title">Visit Us</div>
       <ul class="footer-links">
-        <li><a href="#">Hyderabad, Telangana</a></li>
+        <li><a href="#">Tirupati, Andhra Pradesh</a></li>
         <li><a href="#">Open: 12pm – 11pm Daily</a></li>
-        <li><a href="#">+91 98765 43210</a></li>
+        <li><a href="https://wa.me/919999999999" target="_blank">+91 99999 99999</a></li>
         <li><a href="#"><span class="__cf_email__" data-cfemail="b5ddd0d9d9daf5d4d7dcc7dcccd4dbdcc6c1dac7cc9bd6dad8">[email&#160;protected]</span></a></li>
       </ul>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2025 <strong>A New Biriyani Story</strong>. All rights reserved.</span>
-      <span>Made with ❤️ in Hyderabad — బిరియాని కోసం, బిరియాని చేత</span>
+      <span>© 2025 <strong>A New Biriyani Story</strong>, Tirupati. All rights reserved.</span>
+      <span>Made with ❤️ in Tirupati — బిరియాని కోసం, బిరియాని చేత</span>
     </div>
   </footer>
+
+  <!-- ─── FLOATING WHATSAPP BUTTON ─── -->
+  <div class="wa-float">
+    <span class="wa-float-label">📱 Order on WhatsApp</span>
+    <a href="https://wa.me/919999999999?text=Hi!%20I'd%20like%20to%20place%20an%20order%20from%20A%20New%20Biriyani%20Story%20%F0%9F%8D%9A" target="_blank" class="wa-float-btn" aria-label="Order on WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.51 5.817L.057 23.568a.75.75 0 00.921.921l5.751-1.453A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.504-5.25-1.385l-.376-.218-3.894.984.999-3.793-.234-.389A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    </a>
+  </div>
 
   <script>
     // Scroll reveal — handles ALL .reveal elements including menu cards
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
-          // Stagger cards within the same grid
           const parent = entry.target.parentElement;
           const siblings = [...parent.querySelectorAll('.reveal')];
           const idx = siblings.indexOf(entry.target);
@@ -1329,6 +2415,38 @@
     }, { threshold: 0.08 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ─── ANIMATED COUNTER ───
+    function animateCounter(el, target, duration) {
+      let start = 0;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          start = target;
+          clearInterval(timer);
+        }
+        // Format with commas for large numbers
+        el.textContent = Math.floor(start).toLocaleString('en-IN');
+      }, 16);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const nums = entry.target.querySelectorAll('.counter-num');
+          nums.forEach(num => {
+            const target = parseInt(num.dataset.target);
+            const duration = target > 100 ? 1800 : 1000;
+            animateCounter(num, target, duration);
+          });
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const counterStrip = document.querySelector('.counter-strip');
+    if (counterStrip) counterObserver.observe(counterStrip);
 
     // Navbar scroll effect
     window.addEventListener('scroll', () => {
